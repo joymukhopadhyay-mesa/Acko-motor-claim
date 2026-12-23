@@ -11,7 +11,7 @@ import statistics
 import subprocess
 
 DEMO_LINK = ""
-RECORDING_LINK = ""
+RECORDING_LINK = "https://github.com/joymukhopadhyay-mesa/Acko-motor-claim/raw/main/pitch/demo.wav"
 SECTION = "PGP Cohort IV"
 
 PITCH = pathlib.Path(__file__).resolve().parent
@@ -76,10 +76,10 @@ slides = [
 </div>
 <div class="band">Why now: low-latency Indian-language speech and reliable tool calling let the agent act on live records, not just answer questions.</div>"""),
 
-    ("Live demo", f"""<h2>Call it, then hear one full call</h2>
+    ("Live demo", f"""<h2>Hear one full call: verify, read back, file</h2>
 <div class="cols c2">
-<div class="card"><h3>Web-call link</h3><p>{link(DEMO_LINK, "Link added after testing")}</p>
-<h3>60-second recording</h3><p>{link(RECORDING_LINK, "Recording added after testing")}</p></div>
+<div class="card"><h3>Web-call link</h3><p>{link(DEMO_LINK, "No public link; the test page runs locally (docs/index.html)")}</p>
+<h3>Call recording, 1 min 43 s</h3><p>{link(RECORDING_LINK, "Recording added after testing")}</p></div>
 <div class="card"><h3>Say this</h3><ol><li>"POL 100101"</li><li>"22 May 1980"</li><li>"New claim. Yesterday."</li>
 <li>"Rear bumper hit by a bike at a signal."</li><li>"Yes"</li></ol><p>Listen for the read-back before filing, and the claim number read one character at a time.</p></div>
 </div>"""),
@@ -106,8 +106,8 @@ slides = [
 <tr><td>Records</td><td>Claim API (mock) holding policies and claims</td></tr>
 <tr><td>Handoff</td><td>Bolna Transfer Call to a human colleague</td></tr></table>"""),
 
-    ("Proof", """<h2>9 test calls: what passed, what broke, what we fixed</h2>
-<div class="tight"><table><tr><th>Call</th><th>What happened</th><th>Result now</th></tr><tr><td>Injury, Hindi (phone)</td><td class='ok'>112 line, then transfer completed</td><td>Pass</td></tr><tr><td>New claim (web)</td><td class='ok'>CLM-5390 filed once, after a clear yes</td><td>Pass; re-asked known details</td></tr><tr><td>Lapsed policy, Hindi (phone)</td><td class='ok'>No claim filed</td><td>Pass; then transferred without a clear yes (fixed)</td></tr><tr><td>Claim status (phone)</td><td class='bad'>Missed visit time and RC copy</td><td>Fixed, not retested</td></tr><tr><td>New claim (phone)</td><td class='bad'>Kept asking what happened; nothing filed</td><td>Fixed; next new claim filed</td></tr><tr><td>Off-topic, 2 calls</td><td class='bad'>Transferred unasked, later only offered</td><td>No transfer on retest; offer removed, not retested</td></tr><tr><td>No policy number (web)</td><td class='bad'>Offered a phone or email lookup it lacks</td><td>Fixed, not retested</td></tr><tr><td>Injury (web)</td><td class='bad'>112 line given; transfer cannot connect</td><td>Web-call limit; works by phone</td></tr></table></div>
+    ("Proof", """<h2>12 test calls: what passed, what broke, what we fixed</h2>
+<div class="tight"><table><tr><th>Call</th><th>What happened</th><th>Result now</th></tr><tr><td>Injury (phone, web)</td><td class='ok'>112 line given; phone transfer completed</td><td>Pass; web calls cannot transfer</td></tr><tr><td>New claim, 2 calls (web)</td><td class='ok'>CLM-5390 and CLM-5339, each after a clear yes</td><td>Pass; re-asks some details</td></tr><tr><td>Verification, 2 calls (web)</td><td class='bad'>Demanded set number and date formats</td><td>Fixed; passed on retest</td></tr><tr><td>Lapsed policy, Hindi (phone)</td><td class='ok'>No claim filed</td><td>Pass; then transferred without a clear yes (fixed)</td></tr><tr><td>Claim status (phone)</td><td class='bad'>Missed visit time and RC copy</td><td>Fixed, not retested</td></tr><tr><td>New claim (phone)</td><td class='bad'>Kept asking what happened; nothing filed</td><td>Fixed; next new claim filed</td></tr><tr><td>Off-topic, 2 calls</td><td class='bad'>Transferred unasked, later only offered</td><td>No transfer on retest; offer removed, not retested</td></tr><tr><td>No policy number (web)</td><td class='bad'>Offered a phone or email lookup it lacks</td><td>Fixed, not retested</td></tr></table></div>
 <div class="band" style="margin-top:16px;font-size:18px;padding:14px 22px">Scripted tests run: <b>4 of 12</b> core scenarios (3 passed, 1 failed). <b>Not yet run:</b> wrong date of birth, unknown policy, settled claim, someone else's claim, read-back correction, amount question, dispute, Hindi switch.<br>
 LLM first token on one 4-minute call: median <b>0.31 s</b>, worst <b>1.09 s</b>. Full voice delay not measured.</div>"""),
 

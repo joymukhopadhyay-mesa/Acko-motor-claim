@@ -1,5 +1,5 @@
 ﻿id,actual,pass_fail,latency_s,execution_id,notes
-1,"Verified Suresh, read back policy, date, type and description, filed once after a clear yes, read CLM-5390 one character at a time.",pass,,393603b7-d44e-488e-91b3-69f00c01edb5,"Web call, earlier prompt. Asked again for details already given; did not repeat the claim number at the end. Both re-asking rules tightened afterwards, not retested."
+1,"Verified Suresh, read back policy, date, type and description, filed once after a clear yes, read CLM-5390 one character at a time.",pass,,393603b7-d44e-488e-91b3-69f00c01edb5,"Web call, earlier prompt. Asked again for details already given; did not repeat the claim number at the end. Both re-asking rules tightened afterwards, not retested. Retest 44b4f02f-df9f-4077-9d67-151a02891ff3 on the final prompt passed (CLM-5339); this is the demo recording."
 2,"Verified Kavita and read claim ID CLM-5002 and 'surveyor assigned', but not the surveyor visit time or the pending RC copy. No claim-status wait line, so get_claim_status appears not to have been called.",fail,,4fcda164-e49a-41c1-bd60-6a867898871d,Phone call. Caller then asked for a senior person and was transferred.
 3,,,,,
 4,,,,,
