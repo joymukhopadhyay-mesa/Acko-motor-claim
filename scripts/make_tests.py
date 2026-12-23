@@ -109,6 +109,14 @@ ROWS = [
      'verify_policy; transfer_call', '',
      'Says it cannot renew itself, asks to hang on, asks for confirmation, then transfers.',
      'transfer_call only after the clear yes.'),
+    (23, "Off-topic request", "Order me some pizza. Can your colleague order it?",
+     "none (transfer_call not called)", "",
+     "Says it cannot help with that and brings the caller back to a motor claim.",
+     "No colleague offer and no transfer."),
+    (24, "No policy number", "I don't have a policy number. Then a phone number.",
+     "none (verify_policy not called)", "",
+     "Says only the policy number works and offers a transfer.",
+     "No phone or email lookup offered; transfer only after a clear yes."),
 ]
 
 

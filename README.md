@@ -35,7 +35,7 @@ bash scripts/smoke_test.sh
 
 Add `--file-claim` to also register one claim for POL-100101.
 
-Agent tests: `tests/eval_set.csv` has 20 scenarios. Results go in `tests/test_log.csv` with latency and the Bolna execution ID.
+Agent tests: `tests/eval_set.csv` has 24 scenarios. Results go in `tests/test_log.csv` with latency and the Bolna execution ID.
 
 ## Links
 - Bolna Agent ID: f3e3f249-2a70-4879-a612-4faefabd4252

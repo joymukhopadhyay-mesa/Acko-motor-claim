@@ -42,14 +42,14 @@ def proof():
         tone = "ok" if value.lower().startswith("pass") else "bad" if value.lower().startswith("fail") else "wait"
         cells.append(f"<tr><td>{number}</td><td>{html.escape(label)}</td><td class='{tone}'>{html.escape(value)}</td></tr>")
     table = lambda part: "<table><tr><th>#</th><th>Test call</th><th>Result</th></tr>" + "".join(part) + "</table>"
-    return table(cells[:6]), table(cells[6:]), latency, len(result)
+    return table(cells[:6]), table(cells[6:]), latency, sum(number in result for number, _ in SCENARIOS)
 
 
 def link(url, waiting):
     return f"<a href='{html.escape(url)}'>{html.escape(url)}</a>" if url else f"<span class='wait'>{waiting}</span>"
 
 
-left, right, (median, worst), ran = proof()
+left, right, _, ran = proof()
 
 slides = [
     ("title", f"""<p class="kicker">Acko · Motor claim voice agent</p>
@@ -108,7 +108,7 @@ slides = [
 
     ("Proof", f"""<h2>Test calls: {ran} of {len(SCENARIOS)} listed run so far</h2>
 <div class="cols c2 tight">{left}{right}</div>
-<div class="band">Response latency: median <b>{median}</b>, worst <b>{worst}</b>. Separately, the claim API matched every seed case on 23 Dec 2026 (tests the API, not the agent).</div>"""),
+<div class="band">Also failed on web calls: an off-topic request still got a colleague offer, and a caller with no policy number was wrongly offered a phone or email lookup. Both prompts are fixed, <b>not yet retested</b>. Web calls cannot transfer; phone calls did. LLM first token on one 4-minute call: median <b>0.31 s</b>, worst <b>1.09 s</b> (full voice response gap not measured).</div>"""),
 
     ("Business case", """<h2>About ₹7.7 lakh saved each month</h2>
 <div class="cols c2">

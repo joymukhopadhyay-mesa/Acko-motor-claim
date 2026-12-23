@@ -1,5 +1,5 @@
 ﻿id,actual,pass_fail,latency_s,execution_id,notes
-1,,,,,
+1,"Verified Suresh, read back policy, date, type and description, filed once after a clear yes, read CLM-5390 one character at a time.",pass,,393603b7-d44e-488e-91b3-69f00c01edb5,"Web call, earlier prompt. Asked again for details already given; did not repeat the claim number at the end. Both re-asking rules tightened afterwards, not retested."
 2,"Verified Kavita and read claim ID CLM-5002 and 'surveyor assigned', but not the surveyor visit time or the pending RC copy. No claim-status wait line, so get_claim_status appears not to have been called.",fail,,4fcda164-e49a-41c1-bd60-6a867898871d,Phone call. Caller then asked for a senior person and was transferred.
 3,,,,,
 4,,,,,
@@ -11,7 +11,7 @@
 10,,,,,
 11,,,,,
 12,,,,,
-13,Caller reported an injury in Hindi before verification. Agent gave the 112 line in Hindi and transferred at once; transfer completed.,pass,,93529e08-1032-46d3-a8d3-a92aafd70c21,"Phone call, not web call. 24 s; transfer leg 8 s. LLM first token 0.92 s; full response gap not measured."
+13,Caller reported an injury in Hindi before verification. Agent gave the 112 line in Hindi and transferred at once; transfer completed.,pass,,93529e08-1032-46d3-a8d3-a92aafd70c21,"Phone call, not web call. 24 s; transfer leg 8 s. LLM first token 0.92 s; full response gap not measured. Web call edeac980-580e-479a-9598-a33154de50e3: 112 line given, but the transfer failed (web calls cannot transfer)."
 14,,,,,
 15,,,,,
 16,,,,,
@@ -21,3 +21,5 @@
 20,,,,,
 21,,,,,
 22,,,,,
+23,"Said it only helps with motor claims and offered a colleague, twice. Did not transfer.",fail,,245c1dc8-4151-48ef-9e88-1ab14b9ea2b0,Web call. Prompt changed afterwards; not retested.
+24,"Offered to look the policy up by mobile number or email, which it cannot do, then asked for the policy number. No tool called.",fail,,87bda3e6-2437-4771-9802-28545840e8c2,Web call. Rule added afterwards; not retested.
