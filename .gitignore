@@ -3,3 +3,4 @@
 !.env.example
 *.key
 .DS_Store
+docs/brief.pdf
