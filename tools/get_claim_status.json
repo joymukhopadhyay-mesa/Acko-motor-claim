@@ -1,0 +1,12 @@
+{
+  "name": "get_claim_status",
+  "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says.",
+  "pre_call_message": "Let me check the status of your claim.",
+  "parameters": {"type": "object", "properties": {
+    "claim_id": {"type": "string", "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits."}
+  }, "required": ["claim_id"]},
+  "key": "custom_task",
+  "value": {"method": "GET", "param": {"claim_id": "%(claim_id)s"},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+    "api_token": "Bearer mesa-s1-uafqLy8JSJ9kAeUh", "headers": {}}
+}
