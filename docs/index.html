@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor claim line: web call</title>
+<style>
+  :root { --ink:#1c1830; --muted:#625d78; --bg:#f6f5fa; --card:#fff; --line:#e3e0ee; --accent:#5a32d6; --stop:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, "Segoe UI", "Nirmala UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:920px; margin:0 auto; padding:24px 16px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); align-items:start; }
+  header { grid-column:1 / -1; }
+  h1 { margin:0; font-size:24px; }
+  h2 { margin:0 0 8px; font-size:16px; }
+  p { margin:4px 0; color:var(--muted); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  button, select, input { font:inherit; border-radius:8px; border:1px solid var(--line); padding:10px 14px; background:var(--card); color:var(--ink); }
+  button { cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.stop { background:var(--stop); border-color:var(--stop); color:#fff; }
+  input { width:100%; margin-bottom:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  #status { font-weight:600; margin:12px 0 0; color:var(--ink); }
+  #log { list-style:none; margin:0; padding:0; max-height:340px; overflow:auto; }
+  #log li { padding:8px 10px; border-radius:8px; margin-bottom:6px; background:var(--bg); }
+  #log li.assistant { border-left:3px solid var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { border-top:1px solid var(--line); padding:8px 4px; vertical-align:top; }
+  td:first-child { white-space:nowrap; padding-right:12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Motor claim line: talk to the agent</h1>
+    <p>Mock case study for a class project. Not affiliated with or operated by Acko. Use only the test records on this page.</p>
+  </header>
+
+  <section>
+    <h2>Call</h2>
+    <div id="keybox" hidden>
+      <p>Paste the Bolna web widget key (starts with <code>pk_</code>). It stays in this browser.</p>
+      <input id="key" autocomplete="off" placeholder="pk_...">
+    </div>
+    <div class="row">
+      <select id="lang" aria-label="Starting language">
+        <option value="en">Start in English</option>
+        <option value="hi">Start in Hindi</option>
+      </select>
+      <button id="start" class="primary">Start call</button>
+      <button id="mute" disabled>Mute</button>
+      <button id="end" class="stop" disabled>End call</button>
+    </div>
+    <p id="status" role="status">Ready</p>
+    <p id="runid"></p>
+  </section>
+
+  <section>
+    <h2>Test records</h2>
+    <table>
+      <tr><td>POL-100102<br>3 Sep 1987</td><td>Ask where your claim is.</td></tr>
+      <tr><td>POL-100101<br>22 May 1980</td><td>"A bike hit my rear bumper at a signal yesterday." At the read-back say "hmm, okay", then "yes".</td></tr>
+      <tr><td>POL-100105<br>3 Mar 1969</td><td>Lapsed. Ask to renew, then say "you do it yourself".</td></tr>
+      <tr><td>Any time</td><td>Ask it to order a pizza. Or say someone is hurt.</td></tr>
+    </table>
+  </section>
+
+  <section style="grid-column:1 / -1">
+    <h2>Live transcript</h2>
+    <ul id="log"><li>Nothing yet. Start a call and allow the microphone.</li></ul>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
+<script>
+  // Public widget key (pk_...). Safe in a web page. Never put a bn- API key here.
+  const PUBLIC_KEY = "";
+  const AGENT_ID = "f3e3f249-2a70-4879-a612-4faefabd4252";
+
+  const $ = (id) => document.getElementById(id);
+  let call = null;
+
+  $("keybox").hidden = Boolean(PUBLIC_KEY);
+  try { $("key").value = localStorage.getItem("bolna_pk") || ""; } catch {}
+
+  const say = (text) => { $("status").textContent = text; };
+  const live = (on) => {
+    $("start").disabled = on; $("lang").disabled = on;
+    $("end").disabled = !on; $("mute").disabled = !on;
+    if (!on) $("mute").textContent = "Mute";
+  };
+
+  function draw() {
+    $("log").replaceChildren(...call.getTranscript().map((line) => {
+      const li = document.createElement("li");
+      li.className = line.role;
+      li.textContent = (line.role === "user" ? "You: " : "Agent: ") + line.text;
+      return li;
+    }));
+    $("log").scrollTop = $("log").scrollHeight;
+  }
+
+  $("start").onclick = async () => {
+    const key = PUBLIC_KEY || $("key").value.trim();
+    if (!key.startsWith("pk_")) return say("Add the public key first. It starts with pk_.");
+    if (!window.BolnaWebCall) return say("The call library did not load. Check your connection.");
+    try { localStorage.setItem("bolna_pk", key); } catch {}
+
+    call = new BolnaWebCall({ publicKey: key, agentId: AGENT_ID, language: $("lang").value, transcript: "final" });
+    call.on("state-change", (s) => { say(s === "active" ? "On call" : s[0].toUpperCase() + s.slice(1)); if (s === "ended") live(false); });
+    call.on("call-end", ({ reason }) => { say("Call ended (" + reason + ")"); live(false); });
+    call.on("transcript", draw);
+    call.on("error", (e) => { say("Error " + e.code + ": " + e.message); live(false); });
+
+    live(true);
+    say("Connecting");
+    $("runid").textContent = "";
+    try {
+      await call.start();
+      $("runid").textContent = "Call ID: " + call.getRunId();
+    } catch (e) {
+      say("Error " + (e.code || "") + ": " + e.message);
+      live(false);
+    }
+  };
+
+  $("mute").onclick = () => {
+    call.setMuted(!call.isMuted());
+    $("mute").textContent = call.isMuted() ? "Unmute" : "Mute";
+  };
+  $("end").onclick = () => call.stop();
+</script>
+</body>
+</html>
