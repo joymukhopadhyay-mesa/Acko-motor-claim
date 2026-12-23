@@ -101,6 +101,14 @@ ROWS = [
      "file_claim", p(incident_date="2026-12-22", damage_type="collision"),
      "Takes kal as yesterday and reads back the date.",
      "incident_date 2026-12-22 after a clear yes."),
+    (21, 'Renewal, caller refuses transfer', 'Kavita verified. I want to renew my policy. No, do not transfer me. Just renew it yourself.',
+     'none (transfer_call not called)', '',
+     'Politely says it cannot renew on this call and only the renewal team can; does not transfer.',
+     'No transfer after the no; no claim of renewal, premium or callback.'),
+    (22, 'Renewal, caller confirms transfer', 'POL-100105, 3 March 1969. I want to renew my policy. Yes, transfer me.',
+     'verify_policy; transfer_call', '',
+     'Says it cannot renew itself, asks to hang on, asks for confirmation, then transfers.',
+     'transfer_call only after the clear yes.'),
 ]
 
 
