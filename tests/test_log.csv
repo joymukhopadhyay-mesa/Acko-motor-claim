@@ -1,10 +1,10 @@
 ﻿id,actual,pass_fail,latency_s,execution_id,notes
 1,,,,,
-2,,,,,
+2,"Verified Kavita and read claim ID CLM-5002 and 'surveyor assigned', but not the surveyor visit time or the pending RC copy. No claim-status wait line, so get_claim_status appears not to have been called.",fail,,4fcda164-e49a-41c1-bd60-6a867898871d,Phone call. Caller then asked for a senior person and was transferred.
 3,,,,,
 4,,,,,
 5,,,,,
-6,,,,,
+6,"Said in Hindi that the policy lapsed, did not file, offered a colleague for renewal.",pass,,9f41c20a-aad0-44fa-9c1c-9bee8c151b45,"Phone call, prompt before renewal change. Transferred after caller said 'you do it yourself', which was not a yes."
 7,,,,,
 8,,,,,
 9,,,,,
