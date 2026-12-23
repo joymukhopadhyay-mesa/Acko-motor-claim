@@ -36,7 +36,9 @@ HANGUP = """End the call only when one of these is true, and the caller has said
 Before ending, the assistant asks "Is there anything else?" or "और कुछ मदद चाहिए?" and the caller answers no, नहीं, bye or thank you.
 Never end the call while a question is unanswered, during a read-back, or when someone is hurt. Transfer instead."""
 
-hindi_lines = "\n".join(f'"{s}"' for s in re.findall(r'"([^"\n]*[\u0900-\u097F][^"\n]*)"', hi_prompt))
+quoted = re.findall(r'"([^"\n]*[\u0900-\u097F][^"\n]*)"', hi_prompt)
+# full sentences only: the prompt also quotes single words such as "कल" or "हम्म"
+hindi_lines = "\n".join(f'"{s}"' for s in dict.fromkeys(quoted) if s.endswith(("\u0964", "?", ".")))
 HINDI_APPENDIX = "HINDI WORDING\nWhen you speak Hindi, use these lines in place of the matching English lines:\n" + hindi_lines
 
 tool_sections = []
